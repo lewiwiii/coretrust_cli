@@ -15,11 +15,14 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
-          submodules: recursive # Fetches dependency code like ChOma if nested
+          submodules: recursive 
+
+      - name: Install Build Dependencies
+        run: |
+          brew install ldid
 
       - name: Build with Makefile
         run: |
-          # Directly invokes the Makefile without running configure
           make
 
       - name: Upload macOS Binary
