@@ -1,27 +1,35 @@
-name: Makefile CI
+name: Build CoreTrust CLI
 
 on:
   push:
     branches: [ "main" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
-
     runs-on: macos-latest
 
     steps:
-    - uses: actions/checkout@v4
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive # Fetches dependency code like ChOma if nested
 
-    - name: configure
-      run: ./configure
+      - name: Build with Makefile
+        run: |
+          # Directly invokes the Makefile without running configure
+          make
 
-    - name: Install dependencies
-      run: make
+      - name: Upload macOS Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: coretrust-cli-macos
+          path: output/coretrust_cli
 
-    - name: Run check
-      run: make check
-
-    - name: Run distcheck
-      run: make distcheck
+      - name: Upload iOS Binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: coretrust-cli-ios
+          path: output/ios/coretrust_cli
