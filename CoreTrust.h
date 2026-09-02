@@ -292,3 +292,22 @@ CT_int CTVerifyAmfiCMS(
     CoreTrustDigestType maxDigestType,
     CoreTrustDigestType *hashAgilityDigestType,
     const CT_uint8_t **hashAgilityDigestData, CT_size_t *hashAgilityDigestLen);
+
+/*!  @function CTVerifyAmfiCertificateChain
+ @abstract Verify CMS signed data certificate chain
+ @param cmsData  pointer to beginning of the binary (BER-encoded) CMS object
+ @param cmsLen the length of the CMS object
+ @param allow_test_hierarchy allow the Test Apple roots to be used as anchors  in addition to the production roots
+ @param maxDigestType maximum digest type supported by the client
+ @param policyFlags return value, the CoreTrust policies that the certificate chain met
+ @return 0 upon success, a parsing or validation error (see CTErrors.h)
+ @discussion
+ Returns non-zero if there's a standards-based problem with the CMS or certificates.
+ Policy matching of the certificates is only reflected in the policyFlags output. Namely, if the only problem is that
+ the certificates don't match a policy, the returned integer will be 0 (success) and the policyFlags will be 0 (no matching policies).
+ */
+CT_int CTVerifyAmfiCertificateChain(
+    const CT_uint8_t *__counted_by(cmsLen) cmsData, CT_size_t cmsLen,
+    CT_bool allow_test_hierarchy,
+    CoreTrustDigestType maxDigestType,
+    CoreTrustPolicyFlags *policyFlags);
