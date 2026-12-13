@@ -30,4 +30,5 @@ Options:
         -h: print this help message
 Examples:
         ./coretrust_cli -i <path to input binary>
+        ./coretrust_cli -i <first binary> -i <second binary>
 ```
